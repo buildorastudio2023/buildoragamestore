@@ -2,590 +2,87 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#1e1b18">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0d131f">
+<link rel="icon" type="image/png" href="favicon.png">
 <title>Buildora Game Store</title>
 <style>
-  :root {
-    --bg: #1e1b18;
-    --panel: #26221e;
-    --panel-2: #2f2a25;
-    --ink: #f3ece1;
-    --muted: #b5aa9c;
-    --line: #3d362f;
-    --amber: #e69d35;
-    --amber-dim: #b8771e;
-  }
-
-  * {
-    box-sizing: border-box;
-  }
-
-  body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--ink);
-    font-family: "Trebuchet MS", "Segoe UI", Tahoma, sans-serif;
-    line-height: 1.5;
-    min-height: 100vh;
-  }
-
-  a {
-    color: inherit;
-    text-decoration: none;
-  }
-
-  button {
-    font: inherit;
-  }
-
-  .wrap {
-    width: min(1220px, calc(100% - 32px));
-    margin: 0 auto;
-  }
-
-  /* Barre supérieure type cartouche arcade */
-  header {
-    background: var(--panel);
-    border-bottom: 2px solid var(--line);
-    position: sticky;
-    top: 0;
-    z-index: 20;
-  }
-
-  .nav {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    min-height: 62px;
-  }
-
-  .brand {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    font-size: 17px;
-    font-weight: 700;
-    cursor: pointer;
-  }
-
-  .brand-badge {
-    width: 30px;
-    height: 30px;
-    display: grid;
-    place-items: center;
-    background: var(--amber);
-    color: #1e1b18;
-    border-radius: 4px;
-    font-weight: 900;
-    font-size: 16px;
-  }
-
-  .nav-links {
-    display: flex;
-    align-items: center;
-    gap: 18px;
-    font-size: 14px;
-    color: var(--muted);
-  }
-
-  .nav-links a:hover {
-    color: var(--amber);
-  }
-
-  /* Boutons */
-  .btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 7px;
-    min-height: 40px;
-    padding: 0 15px;
-    border-radius: 4px;
-    border: 1px solid var(--line);
-    background: var(--panel-2);
-    color: var(--ink);
-    font-size: 13.5px;
-    font-weight: 700;
-    cursor: pointer;
-  }
-
-  .btn:hover {
-    border-color: var(--amber);
-  }
-
-  .btn-amber {
-    background: var(--amber);
-    border-color: var(--amber);
-    color: #1e1b18;
-  }
-
-  .btn-amber:hover {
-    background: #f0ad49;
-    border-color: #f0ad49;
-  }
-
-  main {
-    padding: 26px 0 60px;
-  }
-
-  .top-bar {
-    display: flex;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 16px;
-    padding-bottom: 16px;
-    border-bottom: 1px solid var(--line);
-    margin-bottom: 18px;
-  }
-
-  .top-bar h1 {
-    margin: 0;
-    font-size: clamp(22px, 3vw, 28px);
-    font-weight: 700;
-  }
-
-  .count {
-    margin: 3px 0 0;
-    font-size: 13px;
-    color: var(--muted);
-  }
-
-  .search {
-    width: min(310px, 100%);
-    padding: 9px 12px;
-    border-radius: 4px;
-    border: 1px solid var(--line);
-    background: var(--panel);
-    color: var(--ink);
-    font-size: 14px;
-    outline: none;
-  }
-
-  .search:focus {
-    border-color: var(--amber);
-  }
-
-  .filters {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    margin-bottom: 22px;
-  }
-
-  .filter {
-    padding: 6px 12px;
-    border-radius: 4px;
-    border: 1px solid var(--line);
-    background: var(--panel);
-    color: var(--muted);
-    font-size: 13px;
-    cursor: pointer;
-  }
-
-  .filter:hover {
-    color: var(--ink);
-    border-color: #63584c;
-  }
-
-  .filter.active {
-    background: var(--amber);
-    border-color: var(--amber);
-    color: #1e1b18;
-    font-weight: 700;
-  }
-
-  /* Grille de jeux */
-  .grid {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 16px;
-  }
-
-  .card {
-    background: var(--panel);
-    border: 1px solid var(--line);
-    border-radius: 6px;
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-  }
-
-  .card:hover {
-    border-color: var(--amber-dim);
-  }
-
-  .thumb {
-    position: relative;
-    width: 100%;
-    aspect-ratio: 16 / 9;
-    background: #171411;
-    border-bottom: 1px solid var(--line);
-    display: grid;
-    place-items: center;
-    overflow: hidden;
-  }
-
-  .thumb img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-  }
-
-  .thumb .fb {
-    font-size: 24px;
-    font-weight: 800;
-    color: #6f6458;
-  }
-
-  .genre-tag {
-    position: absolute;
-    left: 8px;
-    bottom: 8px;
-    padding: 2px 7px;
-    border-radius: 3px;
-    background: rgba(30, 27, 24, 0.9);
-    border: 1px solid var(--line);
-    color: var(--amber);
-    font-size: 11px;
-    font-weight: 700;
-  }
-
-  .card-body {
-    padding: 12px;
-    display: flex;
-    flex-direction: column;
-    gap: 11px;
-    flex: 1;
-  }
-
-  .identity {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    min-width: 0;
-  }
-
-  .game-icon {
-    width: 52px;
-    height: 52px;
-    flex: 0 0 52px;
-    border-radius: 6px;
-    border: 1px solid var(--line);
-    background: var(--panel-2);
-    object-fit: cover;
-    display: block;
-  }
-
-  .game-icon-fb {
-    width: 52px;
-    height: 52px;
-    flex: 0 0 52px;
-    border-radius: 6px;
-    border: 1px solid var(--line);
-    background: var(--panel-2);
-    display: grid;
-    place-items: center;
-    font-weight: 800;
-    font-size: 18px;
-    color: var(--amber);
-  }
-
-  .id-text {
-    min-width: 0;
-    flex: 1;
-  }
-
-  .game-title {
-    margin: 0 0 2px;
-    font-size: 15px;
-    font-weight: 700;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-
-  .game-author {
-    margin: 0;
-    font-size: 12px;
-    color: var(--muted);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-
-  .play-btn {
-    margin-top: auto;
-    width: 100%;
-    min-height: 36px;
-    border: 1px solid var(--amber);
-    border-radius: 4px;
-    background: var(--panel-2);
-    color: var(--amber);
-    font-size: 13px;
-    font-weight: 700;
-    cursor: pointer;
-  }
-
-  .play-btn:hover {
-    background: var(--amber);
-    color: #1e1b18;
-  }
-
-  /* États */
-  .state {
-    padding: 40px 20px;
-    background: var(--panel);
-    border: 1px dashed var(--line);
-    border-radius: 6px;
-    text-align: center;
-  }
-
-  .state strong {
-    display: block;
-    margin-bottom: 5px;
-    font-size: 16px;
-  }
-
-  .state p {
-    margin: 0;
-    font-size: 13.5px;
-    color: var(--muted);
-  }
-
-  .state button {
-    margin-top: 14px;
-  }
-
-  .hidden {
-    display: none !important;
-  }
-
-  /* Vue lecteur */
-  .back-row {
-    margin-bottom: 14px;
-  }
-
-  .player-wrap {
-    width: min(920px, 100%);
-    margin: 0 auto 18px;
-  }
-
-  .player-box {
-    position: relative;
-    width: 100%;
-    aspect-ratio: 16 / 9;
-    background: #0d0c0b;
-    border: 2px solid var(--line);
-    border-radius: 6px;
-    overflow: hidden;
-  }
-
-  .player-box iframe {
-    width: 100%;
-    height: 100%;
-    border: 0;
-    display: block;
-    background: #000;
-  }
-
-  .player-box:fullscreen {
-    border: 0;
-    border-radius: 0;
-    width: 100vw;
-    height: 100vh;
-  }
-
-  .player-bar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 12px;
-    margin-top: 10px;
-    padding: 12px 14px;
-    background: var(--panel);
-    border: 1px solid var(--line);
-    border-radius: 6px;
-  }
-
-  .active-meta {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    min-width: 0;
-  }
-
-  .active-meta h2 {
-    margin: 0 0 2px;
-    font-size: clamp(17px, 2.2vw, 20px);
-  }
-
-  .sub-meta {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 8px;
-    font-size: 12.5px;
-    color: var(--muted);
-  }
-
-  .chip {
-    padding: 1px 7px;
-    border-radius: 3px;
-    background: var(--panel-2);
-    border: 1px solid var(--line);
-    color: var(--amber);
-    font-size: 11.5px;
-    font-weight: 700;
-  }
-
-  .about-box {
-    width: min(920px, 100%);
-    margin: 0 auto 36px;
-    padding: 16px 18px;
-    background: var(--panel);
-    border: 1px solid var(--line);
-    border-radius: 6px;
-  }
-
-  .about-box h3 {
-    margin: 0 0 6px;
-    font-size: 13px;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    color: var(--amber);
-  }
-
-  .about-box p {
-    margin: 0;
-    font-size: 14.5px;
-    white-space: pre-line;
-  }
-
-  .similar-section {
-    border-top: 1px solid var(--line);
-    padding-top: 24px;
-  }
-
-  .similar-section h3 {
-    margin: 0 0 14px;
-    font-size: 18px;
-  }
-
-  .submit-strip {
-    margin-top: 38px;
-    padding: 18px 20px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    background: var(--panel);
-    border: 1px solid var(--line);
-    border-radius: 6px;
-  }
-
-  .submit-strip h3 {
-    margin: 0 0 3px;
-    font-size: 16px;
-  }
-
-  .submit-strip p {
-    margin: 0;
-    font-size: 13px;
-    color: var(--muted);
-  }
-
-  footer {
-    background: var(--panel);
-    border-top: 1px solid var(--line);
-  }
-
-  .foot {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    min-height: 62px;
-    font-size: 13px;
-    color: var(--muted);
-  }
-
-  .foot-links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 16px;
-  }
-
-  .foot-links a:hover {
-    color: var(--amber);
-  }
-
-  /* Tablette */
-  @media (max-width: 1060px) {
-    .grid {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-  }
-
-  @media (max-width: 760px) {
-    .grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
-    }
-    .top-bar {
-      flex-direction: column;
-      align-items: stretch;
-    }
-    .search {
-      width: 100%;
-    }
-    .player-bar {
-      flex-direction: column;
-      align-items: stretch;
-    }
-    .player-bar .btn {
-      width: 100%;
-    }
-  }
-
-  /* Mobile */
-  @media (max-width: 520px) {
-    .wrap {
-      width: calc(100% - 20px);
-    }
-    .nav-links {
-      gap: 12px;
-      font-size: 12.5px;
-    }
-    .nav-links .publish-link {
-      display: none;
-    }
-    .grid {
-      grid-template-columns: 1fr;
-    }
-    .game-icon,
-    .game-icon-fb {
-      width: 46px;
-      height: 46px;
-      flex-basis: 46px;
-    }
-    .submit-strip {
-      flex-direction: column;
-      align-items: stretch;
-    }
-    .foot {
-      flex-direction: column;
-      align-items: flex-start;
-      padding: 14px 0;
-    }
-  }
+:root{--bg:#0d131f;--panel:#131c2e;--panel-2:#19253d;--ink:#e9eff8;--muted:#90a0b8;--line:#23324d;--blue:#3b82f6;--blue-hi:#60a5fa;--blue-dark:#1d4ed8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Trebuchet MS","Segoe UI",Tahoma,sans-serif;line-height:1.5;min-height:100vh}
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+.wrap{width:min(1220px,calc(100% - 32px));margin:0 auto}
+header{background:var(--panel);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:62px}
+.brand{display:inline-flex;align-items:center;gap:10px;font-size:17px;font-weight:700;cursor:pointer}
+.brand-badge{width:30px;height:30px;display:grid;place-items:center;background:var(--blue);color:#fff;border-radius:4px;font-weight:900;font-size:16px}
+.nav-links{display:flex;align-items:center;gap:18px;font-size:14px;color:var(--muted)}
+.nav-links a:hover{color:var(--blue-hi)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:40px;padding:0 15px;border-radius:4px;border:1px solid var(--line);background:var(--panel-2);color:var(--ink);font-size:13.5px;font-weight:700;cursor:pointer}
+.btn:hover{border-color:var(--blue)}
+.btn-blue{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn-blue:hover{background:var(--blue-dark);border-color:var(--blue-dark)}
+main{padding:26px 0 60px}
+.top-bar{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;padding-bottom:16px;border-bottom:1px solid var(--line);margin-bottom:18px}
+.top-bar h1{margin:0;font-size:clamp(22px,3vw,28px);font-weight:700}
+.count{margin:3px 0 0;font-size:13px;color:var(--muted)}
+.search{width:min(310px,100%);padding:9px 12px;border-radius:4px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-size:14px;outline:none}
+.search:focus{border-color:var(--blue)}
+.filters{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:22px}
+.filter{padding:6px 12px;border-radius:4px;border:1px solid var(--line);background:var(--panel);color:var(--muted);font-size:13px;cursor:pointer}
+.filter:hover{color:var(--ink);border-color:#354b73}
+.filter.active{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:6px;overflow:hidden;display:flex;flex-direction:column}
+.card:hover{border-color:#3b5c94}
+.thumb{position:relative;width:100%;aspect-ratio:16/9;background:#0a0f19;border-bottom:1px solid var(--line);display:grid;place-items:center;overflow:hidden}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb .fb{font-size:24px;font-weight:800;color:#485d82}
+.genre-tag{position:absolute;left:8px;bottom:8px;padding:2px 7px;border-radius:3px;background:rgba(13,19,31,.92);border:1px solid var(--line);color:var(--blue-hi);font-size:11px;font-weight:700}
+.card-body{padding:12px;display:flex;flex-direction:column;gap:11px;flex:1}
+.identity{display:flex;align-items:center;gap:10px;min-width:0}
+.game-icon,.game-icon-fb{width:52px;height:52px;flex:0 0 52px;border-radius:6px;border:1px solid var(--line);background:var(--panel-2)}
+.game-icon{object-fit:cover;display:block}
+.game-icon-fb{display:grid;place-items:center;font-weight:800;font-size:18px;color:var(--blue-hi)}
+.id-text{min-width:0;flex:1}
+.game-title{margin:0 0 2px;font-size:15px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.game-author{margin:0;font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.play-btn{margin-top:auto;width:100%;min-height:36px;border:1px solid var(--blue);border-radius:4px;background:var(--panel-2);color:var(--blue-hi);font-size:13px;font-weight:700;cursor:pointer}
+.play-btn:hover{background:var(--blue);color:#fff}
+.state{padding:40px 20px;background:var(--panel);border:1px dashed var(--line);border-radius:6px;text-align:center}
+.state strong{display:block;margin-bottom:5px;font-size:16px}
+.state p{margin:0;font-size:13.5px;color:var(--muted)}
+.state button{margin-top:14px}
+.hidden{display:none!important}
+.back-row{margin-bottom:14px}
+.player-wrap{width:min(920px,100%);margin:0 auto 18px}
+.player-box{position:relative;width:100%;aspect-ratio:16/9;background:#070b12;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.player-box iframe{width:100%;height:100%;border:0;display:block;background:#000}
+.player-box:fullscreen{border:0;border-radius:0;width:100vw;height:100vh}
+.player-bar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:10px;padding:12px 14px;background:var(--panel);border:1px solid var(--line);border-radius:6px}
+.active-meta{display:flex;align-items:center;gap:12px;min-width:0}
+.active-meta h2{margin:0 0 2px;font-size:clamp(17px,2.2vw,20px)}
+.sub-meta{display:flex;align-items:center;flex-wrap:wrap;gap:8px;font-size:12.5px;color:var(--muted)}
+.chip{padding:1px 7px;border-radius:3px;background:var(--panel-2);border:1px solid var(--line);color:var(--blue-hi);font-size:11.5px;font-weight:700}
+.about-box{width:min(920px,100%);margin:0 auto 36px;padding:16px 18px;background:var(--panel);border:1px solid var(--line);border-radius:6px}
+.about-box h3{margin:0 0 6px;font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--blue-hi)}
+.about-box p{margin:0;font-size:14.5px;white-space:pre-line}
+.similar-section{border-top:1px solid var(--line);padding-top:24px}
+.similar-section h3{margin:0 0 14px;font-size:18px}
+.submit-strip{margin-top:38px;padding:18px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px;background:var(--panel);border:1px solid var(--line);border-radius:6px}
+.submit-strip h3{margin:0 0 3px;font-size:16px}
+.submit-strip p{margin:0;font-size:13px;color:var(--muted)}
+footer{background:var(--panel);border-top:1px solid var(--line)}
+.foot{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:62px;font-size:13px;color:var(--muted)}
+.foot-links{display:flex;flex-wrap:wrap;gap:16px}
+.foot-links a:hover{color:var(--blue-hi)}
+@media(max-width:1060px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.top-bar{flex-direction:column;align-items:stretch}.search{width:100%}.player-bar{flex-direction:column;align-items:stretch}.player-bar .btn{width:100%}}
+@media(max-width:520px){.wrap{width:calc(100% - 20px)}.nav-links{gap:12px;font-size:12.5px}.nav-links .publish-link{display:none}.grid{grid-template-columns:1fr}.game-icon,.game-icon-fb{width:46px;height:46px;flex-basis:46px}.submit-strip{flex-direction:column;align-items:stretch}.foot{flex-direction:column;align-items:flex-start;padding:14px 0}}
 </style>
 </head>
 <body>
-
 <header>
   <div class="wrap nav">
     <a class="brand" id="home-link" href="#catalogue">
@@ -609,35 +106,18 @@
       </div>
       <input class="search" id="search" type="search" placeholder="Titre ou créateur…" aria-label="Rechercher un jeu">
     </div>
-
     <div class="filters" id="filters"></div>
-
-    <div class="state" id="loading">
-      <strong>Chargement…</strong>
-      <p>Lecture de la liste des jeux.</p>
-    </div>
-    <div class="state hidden" id="error">
-      <strong>Liste inaccessible</strong>
-      <p>Réessayez dans un instant.</p>
-      <button class="btn" id="retry" type="button">Réessayer</button>
-    </div>
-    <div class="state hidden" id="empty">
-      <strong>Aucun jeu</strong>
-      <p>Rien en ligne pour le moment.</p>
-    </div>
-    <div class="state hidden" id="no-results">
-      <strong>Aucun résultat</strong>
-      <p>Changez de filtre ou de mot-clé.</p>
-    </div>
-
+    <div class="state" id="loading"><strong>Chargement…</strong><p>Lecture de la liste des jeux.</p></div>
+    <div class="state hidden" id="error"><strong>Liste inaccessible</strong><p>Réessayez dans un instant.</p><button class="btn" id="retry" type="button">Réessayer</button></div>
+    <div class="state hidden" id="empty"><strong>Aucun jeu</strong><p>Rien en ligne pour le moment.</p></div>
+    <div class="state hidden" id="no-results"><strong>Aucun résultat</strong><p>Changez de filtre ou de mot-clé.</p></div>
     <div class="grid" id="grid"></div>
-
     <section class="submit-strip">
       <div>
         <h3>Proposer un jeu</h3>
         <p>Envoyez votre lien pour qu'il soit vérifié avant ajout.</p>
       </div>
-      <a class="btn btn-amber" href="publier.html">Publier un jeu</a>
+      <a class="btn btn-blue" href="publier.html">Publier un jeu</a>
     </section>
   </section>
 
@@ -645,23 +125,19 @@
     <div class="back-row">
       <button class="btn" id="btn-retour" type="button">← Catalogue</button>
     </div>
-
     <div class="player-wrap">
       <div class="player-box" id="cadre-jeu">
         <iframe id="iframe-jeu" title="Fenêtre de jeu" allowfullscreen allow="autoplay; fullscreen; gamepad; clipboard-read; clipboard-write"></iframe>
       </div>
-
       <div class="player-bar">
         <div class="active-meta" id="infos-jeu-actif"></div>
-        <button class="btn btn-amber" id="btn-plein-ecran" type="button">Plein écran</button>
+        <button class="btn btn-blue" id="btn-plein-ecran" type="button">Plein écran</button>
       </div>
     </div>
-
     <div class="about-box">
       <h3>Description</h3>
       <p id="jeu-description"></p>
     </div>
-
     <section class="similar-section" id="section-similaires">
       <h3 id="titre-similaires">Même genre</h3>
       <div class="grid" id="grille-similaires"></div>
@@ -681,344 +157,281 @@
 </footer>
 
 <script>
-const GAMES_JSON_URL = "https://raw.githubusercontent.com/buildorastudio2023/buildoragamestore/refs/heads/main/games.json";
-const el = (id) => document.getElementById(id);
+(function(){
+  const _0x1 = "aHR0cHM6Ly9yYXcuZ2l0aHVidXNlcmNvbnRlbnQuY29tL2J1aWxkb3Jhc3R1ZGlvMjAyMy9idWlsZG9yYWdhbWVzdG9yZS9yZWZzL2hlYWRzL21haW4vZ2FtZXMuanNvbg==";
+  const _u = atob(_0x1);
+  const _q = (s) => document.getElementById(s);
+  let _d = [], _c = "Toutes", _a = null;
 
-let listeJeux = [];
-let categorieActive = "Toutes";
-let jeuEnCours = null;
-
-try {
-  localStorage.removeItem("buildora_reglement_lu_v1");
-} catch (e) {}
-
-el("year").textContent = String(new Date().getFullYear());
-el("retry").addEventListener("click", chargerJeux);
-el("search").addEventListener("input", afficherJeux);
-el("btn-retour").addEventListener("click", fermerPageJeu);
-el("home-link").addEventListener("click", (e) => {
-  e.preventDefault();
-  fermerPageJeu();
-});
-el("nav-catalogue").addEventListener("click", (e) => {
-  e.preventDefault();
-  fermerPageJeu();
-});
-
-el("btn-plein-ecran").addEventListener("click", async () => {
-  const cadre = el("cadre-jeu");
   try {
-    if (!document.fullscreenElement) {
-      await cadre.requestFullscreen();
-    } else {
-      await document.exitFullscreen();
-    }
-  } catch (err) {
-    console.error("Plein écran non disponible :", err);
-  }
-});
+    localStorage.removeItem("buildora_reglement_lu_v1");
+  } catch (_) {}
 
-document.addEventListener("fullscreenchange", () => {
-  const actif = document.fullscreenElement === el("cadre-jeu");
-  el("btn-plein-ecran").textContent = actif ? "Quitter le plein écran" : "Plein écran";
-});
-
-function urlValide(valeur) {
-  try {
-    const u = new URL(valeur);
-    return u.protocol === "https:" || u.protocol === "http:" ? u.href : "";
-  } catch {
-    return "";
-  }
-}
-
-function textePropre(valeur, defaut = "") {
-  if (typeof valeur !== "string" && typeof valeur !== "number") return defaut;
-  const propre = String(valeur).trim();
-  return propre || defaut;
-}
-
-function formaterJeu(item, index) {
-  if (!item || typeof item !== "object") return null;
-  const titre = textePropre(item.title || item.name);
-  const url = urlValide(item.url || item.link || item.href);
-  if (!titre || !url) return null;
-
-  return {
-    id: textePropre(item.id, String(index)),
-    title: titre,
-    url,
-    description: textePropre(item.description || item.desc, "Aucune description disponible."),
-    creator: textePropre(item.creator || item.author, "Créateur non précisé"),
-    category: textePropre(item.category || item.genre, "Autre"),
-    icon: urlValide(item.icon || item.gameIcon || item.logo),
-    cover: urlValide(item.cover || item.image || item.thumbnail)
+  const _k = () => {
+    "use strict";
+    document.addEventListener("contextmenu", (e) => e.preventDefault(), { capture: true });
+    document.addEventListener("keydown", (e) => {
+      const c = e.keyCode || e.which;
+      if (
+        c === 123 ||
+        (e.ctrlKey && e.shiftKey && (c === 73 || c === 74 || c === 67)) ||
+        (e.ctrlKey && c === 85) ||
+        (e.metaKey && e.altKey && (c === 73 || c === 74))
+      ) {
+        e.preventDefault();
+        e.stopPropagation();
+        return false;
+      }
+    }, { capture: true });
   };
-}
+  _k();
 
-function afficherEtat(cible) {
-  for (const id of ["loading", "error", "empty", "no-results"]) {
-    el(id).classList.toggle("hidden", id !== cible);
-  }
-}
+  _q("year").textContent = String(new Date().getFullYear());
+  _q("retry").addEventListener("click", _l);
+  _q("search").addEventListener("input", _r);
+  _q("btn-retour").addEventListener("click", _x);
+  _q("home-link").addEventListener("click", (e) => { e.preventDefault(); _x(); });
+  _q("nav-catalogue").addEventListener("click", (e) => { e.preventDefault(); _x(); });
 
-async function chargerJeux() {
-  afficherEtat("loading");
-  el("grid").replaceChildren();
-  el("filters").replaceChildren();
-  el("game-count").textContent = "Chargement…";
-
-  try {
-    const reponse = await fetch(`${GAMES_JSON_URL}?t=${Date.now()}`, { cache: "no-store" });
-    if (!reponse.ok) throw new Error("games.json inaccessible");
-
-    const donnees = await reponse.json();
-    const brut = Array.isArray(donnees)
-      ? donnees
-      : Array.isArray(donnees.games)
-        ? donnees.games
-        : Array.isArray(donnees.items)
-          ? donnees.items
-          : null;
-
-    if (!brut) throw new Error("Format JSON invalide");
-
-    listeJeux = brut.map(formaterJeu).filter(Boolean);
-    categorieActive = "Toutes";
-    el("search").value = "";
-
-    if (!listeJeux.length) {
-      el("game-count").textContent = "0 jeu";
-      afficherEtat("empty");
-      return;
-    }
-
-    construireFiltres();
-    afficherJeux();
-    verifierHashUrl();
-  } catch (err) {
-    console.error(err);
-    afficherEtat("error");
-    el("game-count").textContent = "Indisponible";
-  }
-}
-
-function construireFiltres() {
-  const conteneurFiltres = el("filters");
-  conteneurFiltres.replaceChildren();
-
-  const categories = ["Toutes", ...new Set(listeJeux.map((j) => j.category))];
-  for (const cat of categories) {
-    const bouton = document.createElement("button");
-    bouton.type = "button";
-    bouton.className = "filter" + (cat === categorieActive ? " active" : "");
-    bouton.textContent = cat;
-    bouton.addEventListener("click", () => {
-      categorieActive = cat;
-      construireFiltres();
-      afficherJeux();
-    });
-    conteneurFiltres.appendChild(bouton);
-  }
-}
-
-function creerElementIcone(jeu) {
-  if (jeu.icon) {
-    const img = document.createElement("img");
-    img.className = "game-icon";
-    img.src = jeu.icon;
-    img.alt = `Icône de ${jeu.title}`;
-    img.onerror = () => {
-      const remplace = document.createElement("div");
-      remplace.className = "game-icon-fb";
-      remplace.textContent = jeu.title.charAt(0).toUpperCase();
-      img.replaceWith(remplace);
-    };
-    return img;
-  }
-  const fb = document.createElement("div");
-  fb.className = "game-icon-fb";
-  fb.textContent = jeu.title.charAt(0).toUpperCase();
-  return fb;
-}
-
-function creerCarte(jeu) {
-  const carte = document.createElement("article");
-  carte.className = "card";
-
-  const thumb = document.createElement("div");
-  thumb.className = "thumb";
-
-  const imagePrincipale = jeu.cover || jeu.icon;
-  if (imagePrincipale) {
-    const img = document.createElement("img");
-    img.src = imagePrincipale;
-    img.alt = `Aperçu de ${jeu.title}`;
-    img.onerror = () => {
-      img.remove();
-      const fb = document.createElement("span");
-      fb.className = "fb";
-      fb.textContent = jeu.title.charAt(0).toUpperCase();
-      thumb.appendChild(fb);
-    };
-    thumb.appendChild(img);
-  } else {
-    const fb = document.createElement("span");
-    fb.className = "fb";
-    fb.textContent = jeu.title.charAt(0).toUpperCase();
-    thumb.appendChild(fb);
-  }
-
-  const tag = document.createElement("span");
-  tag.className = "genre-tag";
-  tag.textContent = jeu.category;
-  thumb.appendChild(tag);
-
-  const body = document.createElement("div");
-  body.className = "card-body";
-
-  const identity = document.createElement("div");
-  identity.className = "identity";
-
-  const icone = creerElementIcone(jeu);
-
-  const blocTexte = document.createElement("div");
-  blocTexte.className = "id-text";
-
-  const titre = document.createElement("h3");
-  titre.className = "game-title";
-  titre.textContent = jeu.title;
-
-  const auteur = document.createElement("p");
-  auteur.className = "game-author";
-  auteur.textContent = jeu.creator;
-
-  blocTexte.append(titre, auteur);
-  identity.append(icone, blocTexte);
-
-  const boutonJouer = document.createElement("button");
-  boutonJouer.type = "button";
-  boutonJouer.className = "play-btn";
-  boutonJouer.textContent = "Jouer";
-  boutonJouer.addEventListener("click", () => ouvrirPageJeu(jeu));
-
-  body.append(identity, boutonJouer);
-  carte.append(thumb, body);
-  return carte;
-}
-
-function afficherJeux() {
-  const grille = el("grid");
-  grille.replaceChildren();
-
-  const recherche = el("search").value.trim().toLocaleLowerCase("fr");
-  const correspondances = listeJeux.filter((jeu) => {
-    const okCategorie = categorieActive === "Toutes" || jeu.category === categorieActive;
-    const texte = [jeu.title, jeu.description, jeu.category, jeu.creator]
-      .join(" ")
-      .toLocaleLowerCase("fr");
-    return okCategorie && texte.includes(recherche);
+  _q("btn-plein-ecran").addEventListener("click", async () => {
+    const b = _q("cadre-jeu");
+    try {
+      if (!document.fullscreenElement) await b.requestFullscreen();
+      else await document.exitFullscreen();
+    } catch (_) {}
   });
 
-  el("game-count").textContent = `${listeJeux.length} ${listeJeux.length > 1 ? "jeux" : "jeu"}`;
+  document.addEventListener("fullscreenchange", () => {
+    _q("btn-plein-ecran").textContent = document.fullscreenElement === _q("cadre-jeu") ? "Quitter le plein écran" : "Plein écran";
+  });
 
-  for (const jeu of correspondances) {
-    grille.appendChild(creerCarte(jeu));
-  }
-
-  if (!correspondances.length) {
-    afficherEtat("no-results");
-    return;
-  }
-
-  for (const id of ["loading", "error", "empty", "no-results"]) {
-    el(id).classList.add("hidden");
-  }
-}
-
-function ouvrirPageJeu(jeu) {
-  jeuEnCours = jeu;
-  history.replaceState(null, "", `#jeu=${encodeURIComponent(jeu.id)}`);
-
-  el("vue-catalogue").classList.add("hidden");
-  el("vue-jeu").classList.remove("hidden");
-
-  el("iframe-jeu").src = jeu.url;
-
-  const zoneInfos = el("infos-jeu-actif");
-  zoneInfos.replaceChildren();
-  const icone = creerElementIcone(jeu);
-
-  const blocTitre = document.createElement("div");
-  const h2 = document.createElement("h2");
-  h2.textContent = jeu.title;
-
-  const meta = document.createElement("div");
-  meta.className = "sub-meta";
-  const tag = document.createElement("span");
-  tag.className = "chip";
-  tag.textContent = jeu.category;
-  const createur = document.createElement("span");
-  createur.textContent = jeu.creator;
-  meta.append(tag, createur);
-
-  blocTitre.append(h2, meta);
-  zoneInfos.append(icone, blocTitre);
-
-  el("jeu-description").textContent = jeu.description;
-
-  const similaires = listeJeux.filter(
-    (autre) => autre.id !== jeu.id && autre.category.toLowerCase() === jeu.category.toLowerCase()
-  );
-
-  const sectionSim = el("section-similaires");
-  const grilleSim = el("grille-similaires");
-  grilleSim.replaceChildren();
-
-  if (similaires.length > 0) {
-    sectionSim.classList.remove("hidden");
-    el("titre-similaires").textContent = `Même genre : ${jeu.category}`;
-    for (const sim of similaires) {
-      grilleSim.appendChild(creerCarte(sim));
+  function _s(v) {
+    try {
+      const p = new URL(v);
+      return p.protocol === "https:" || p.protocol === "http:" ? p.href : "";
+    } catch {
+      return "";
     }
-  } else {
-    sectionSim.classList.add("hidden");
   }
 
-  window.scrollTo({ top: 0, behavior: "smooth" });
-}
-
-function fermerPageJeu() {
-  if (document.fullscreenElement) {
-    document.exitFullscreen().catch(() => {});
+  function _t(v, f = "") {
+    if (typeof v !== "string" && typeof v !== "number") return f;
+    const z = String(v).trim();
+    return z || f;
   }
-  jeuEnCours = null;
-  el("iframe-jeu").src = "about:blank";
-  el("vue-jeu").classList.add("hidden");
-  el("vue-catalogue").classList.remove("hidden");
-  history.replaceState(null, "", window.location.pathname + window.location.search);
-  window.scrollTo({ top: 0, behavior: "smooth" });
-}
 
-function verifierHashUrl() {
-  const hash = window.location.hash;
-  if (!hash.startsWith("#jeu=")) return;
-  const idDemande = decodeURIComponent(hash.slice(5));
-  const trouve = listeJeux.find((j) => j.id === idDemande);
-  if (trouve) {
-    ouvrirPageJeu(trouve);
+  function _n(o, i) {
+    if (!o || typeof o !== "object") return null;
+    const t = _t(o.title || o.name);
+    const h = _s(o.url || o.link || o.href);
+    if (!t || !h) return null;
+    return {
+      id: _t(o.id, String(i)),
+      title: t,
+      url: h,
+      description: _t(o.description || o.desc, "Aucune description disponible."),
+      creator: _t(o.creator || o.author, "Créateur non précisé"),
+      category: _t(o.category || o.genre, "Autre"),
+      icon: _s(o.icon || o.gameIcon || o.logo),
+      cover: _s(o.cover || o.image || o.thumbnail)
+    };
   }
-}
 
-window.addEventListener("hashchange", () => {
-  if (window.location.hash.startsWith("#jeu=")) {
-    verifierHashUrl();
-  } else if (jeuEnCours) {
-    fermerPageJeu();
+  function _e(id) {
+    for (const k of ["loading", "error", "empty", "no-results"]) {
+      _q(k).classList.toggle("hidden", k !== id);
+    }
   }
-});
 
-chargerJeux();
+  async function _l() {
+    _e("loading");
+    _q("grid").replaceChildren();
+    _q("filters").replaceChildren();
+    _q("game-count").textContent = "Chargement…";
+    try {
+      const r = await fetch(`${_u}?t=${Date.now()}`, { cache: "no-store" });
+      if (!r.ok) throw 0;
+      const j = await r.json();
+      const m = Array.isArray(j) ? j : Array.isArray(j.games) ? j.games : Array.isArray(j.items) ? j.items : null;
+      if (!m) throw 0;
+      _d = m.map(_n).filter(Boolean);
+      _c = "Toutes";
+      _q("search").value = "";
+      if (!_d.length) {
+        _q("game-count").textContent = "0 jeu";
+        _e("empty");
+        return;
+      }
+      _f();
+      _r();
+      _h();
+    } catch {
+      _e("error");
+      _q("game-count").textContent = "Indisponible";
+    }
+  }
+
+  function _f() {
+    const w = _q("filters");
+    w.replaceChildren();
+    for (const g of ["Toutes", ...new Set(_d.map((x) => x.category))]) {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "filter" + (g === _c ? " active" : "");
+      b.textContent = g;
+      b.addEventListener("click", () => { _c = g; _f(); _r(); });
+      w.appendChild(b);
+    }
+  }
+
+  function _i(g) {
+    if (g.icon) {
+      const m = document.createElement("img");
+      m.className = "game-icon";
+      m.src = g.icon;
+      m.alt = `Icône de ${g.title}`;
+      m.onerror = () => {
+        const d = document.createElement("div");
+        d.className = "game-icon-fb";
+        d.textContent = g.title.charAt(0).toUpperCase();
+        m.replaceWith(d);
+      };
+      return m;
+    }
+    const d = document.createElement("div");
+    d.className = "game-icon-fb";
+    d.textContent = g.title.charAt(0).toUpperCase();
+    return d;
+  }
+
+  function _p(g) {
+    const a = document.createElement("article");
+    a.className = "card";
+    const t = document.createElement("div");
+    t.className = "thumb";
+    const z = g.cover || g.icon;
+    if (z) {
+      const m = document.createElement("img");
+      m.src = z;
+      m.alt = `Aperçu de ${g.title}`;
+      m.onerror = () => {
+        m.remove();
+        const s = document.createElement("span");
+        s.className = "fb";
+        s.textContent = g.title.charAt(0).toUpperCase();
+        t.appendChild(s);
+      };
+      t.appendChild(m);
+    } else {
+      const s = document.createElement("span");
+      s.className = "fb";
+      s.textContent = g.title.charAt(0).toUpperCase();
+      t.appendChild(s);
+    }
+    const tg = document.createElement("span");
+    tg.className = "genre-tag";
+    tg.textContent = g.category;
+    t.appendChild(tg);
+
+    const b = document.createElement("div");
+    b.className = "card-body";
+    const id = document.createElement("div");
+    id.className = "identity";
+    const ic = _i(g);
+    const tx = document.createElement("div");
+    tx.className = "id-text";
+    const h = document.createElement("h3");
+    h.className = "game-title";
+    h.textContent = g.title;
+    const au = document.createElement("p");
+    au.className = "game-author";
+    au.textContent = g.creator;
+    tx.append(h, au);
+    id.append(ic, tx);
+
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "play-btn";
+    btn.textContent = "Jouer";
+    btn.addEventListener("click", () => _o(g));
+    b.append(id, btn);
+    a.append(t, b);
+    return a;
+  }
+
+  function _r() {
+    const g = _q("grid");
+    g.replaceChildren();
+    const q = _q("search").value.trim().toLocaleLowerCase("fr");
+    const v = _d.filter((x) => (_c === "Toutes" || x.category === _c) && [x.title, x.description, x.category, x.creator].join(" ").toLocaleLowerCase("fr").includes(q));
+    _q("game-count").textContent = `${_d.length} ${_d.length > 1 ? "jeux" : "jeu"}`;
+    for (const x of v) g.appendChild(_p(x));
+    if (!v.length) { _e("no-results"); return; }
+    for (const k of ["loading", "error", "empty", "no-results"]) _q(k).classList.add("hidden");
+  }
+
+  function _o(g) {
+    _a = g;
+    history.replaceState(null, "", `#jeu=${encodeURIComponent(g.id)}`);
+    _q("vue-catalogue").classList.add("hidden");
+    _q("vue-jeu").classList.remove("hidden");
+    _q("iframe-jeu").src = g.url;
+    const z = _q("infos-jeu-actif");
+    z.replaceChildren();
+    const ic = _i(g);
+    const box = document.createElement("div");
+    const h = document.createElement("h2");
+    h.textContent = g.title;
+    const sm = document.createElement("div");
+    sm.className = "sub-meta";
+    const ch = document.createElement("span");
+    ch.className = "chip";
+    ch.textContent = g.category;
+    const cr = document.createElement("span");
+    cr.textContent = g.creator;
+    sm.append(ch, cr);
+    box.append(h, sm);
+    z.append(ic, box);
+    _q("jeu-description").textContent = g.description;
+
+    const sim = _d.filter((x) => x.id !== g.id && x.category.toLowerCase() === g.category.toLowerCase());
+    const sec = _q("section-similaires"), gr = _q("grille-similaires");
+    gr.replaceChildren();
+    if (sim.length) {
+      sec.classList.remove("hidden");
+      _q("titre-similaires").textContent = `Même genre : ${g.category}`;
+      for (const x of sim) gr.appendChild(_p(x));
+    } else {
+      sec.classList.add("hidden");
+    }
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function _x() {
+    if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+    _a = null;
+    _q("iframe-jeu").src = "about:blank";
+    _q("vue-jeu").classList.add("hidden");
+    _q("vue-catalogue").classList.remove("hidden");
+    history.replaceState(null, "", location.pathname + location.search);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function _h() {
+    const h = location.hash;
+    if (!h.startsWith("#jeu=")) return;
+    const id = decodeURIComponent(h.slice(5));
+    const f = _d.find((x) => x.id === id);
+    if (f) _o(f);
+  }
+
+  window.addEventListener("hashchange", () => {
+    if (location.hash.startsWith("#jeu=")) _h();
+    else if (_a) _x();
+  });
+
+  _l();
+})();
 </script>
 </body>
 </html>

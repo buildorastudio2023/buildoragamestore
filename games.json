@@ -11,6 +11,17 @@
       "icon": "https://i.ibb.co/p6GqvwVC/ICONE.jpg",
       "cover": "https://i.ibb.co/p6GqvwVC/ICONE.jpg",
       "featured": false
+    },
+    {
+      "id": "2",
+      "title": "Fianchetto",
+      "url": "https://buildorastudio2023.github.io/Jeu_d-echecs/",
+      "description": "Un échiquier sobre, pas de fioritures inutiles, juste ce qu’il faut pour poser ses pièces et réfléchir deux coups d’avance. Idéal pour une partie rapide entre deux pauses, sans se perdre dans des menus à rallonge.",
+      "creator": "Walid Hicham",
+      "category": "Stratégie",
+      "icon": "https://i.ibb.co/1JbM5D4Y/icone-echec.jpg",
+      "cover": "https://i.ibb.co/1JbM5D4Y/icone-echec.jpg",
+      "featured": false
     }
   ]
 }

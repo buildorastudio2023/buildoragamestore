@@ -10,7 +10,8 @@
       "category": "Stratégie",
       "icon": "https://i.ibb.co/20YW0kfN/icone-niveau.jpg",
       "cover": "https://i.ibb.co/20YW0kfN/icone-niveau.jpg",
-      "featured": false
+      "featured": false,
+      "requireLandscape": false
     },
     {
       "id": "2",
@@ -21,7 +22,8 @@
       "category": "Stratégie",
       "icon": "https://i.ibb.co/1JbM5D4Y/icone-echec.jpg",
       "cover": "https://i.ibb.co/1JbM5D4Y/icone-echec.jpg",
-      "featured": false
+      "featured": false,
+      "requireLandscape": false
     }
   ]
 }

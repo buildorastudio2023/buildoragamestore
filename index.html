@@ -501,7 +501,7 @@ main{
 .hidden{display:none!important}
 
 /* ==========================================================================
-   VUE JOUEUR & OPTIMISATION MOBILE / IPHONE / PAYSAGE
+   VUE JOUEUR & OPTIMISATION MOBILE / IPHONE / PORTRAIT & PAYSAGE
    ========================================================================== */
 .back-row{
   display:flex;
@@ -545,7 +545,7 @@ main{
   height:100vh;
 }
 
-/* Mode théâtre / pseudo-plein écran iOS Safari (puisque Safari iOS bloque requestFullscreen sur div/iframe) */
+/* Mode théâtre / pseudo-plein écran iOS Safari */
 body.ios-theatre-mode{
   overflow:hidden !important;
   position:fixed;
@@ -706,7 +706,7 @@ footer{
 .foot-links a:hover{color:var(--ink)}
 
 /* ==========================================================================
-   OVERLAY OBLIGATION MODE PAYSAGE (UNIQUEMENT EN JEU SUR MOBILE PORTRAIT)
+   OVERLAY OBLIGATION MODE PAYSAGE (UNIQUEMENT SI LE JEU L'EXIGE EN PORTRAIT)
    ========================================================================== */
 #landscape-lock-overlay{
   position:fixed;
@@ -724,9 +724,9 @@ footer{
   color:var(--ink);
 }
 
-/* Affiché UNIQUEMENT quand body a la classe .game-active-mobile ET orientation portrait */
+/* Affiché UNIQUEMENT quand .requires-landscape-mobile ET .game-active-mobile ET orientation portrait */
 @media screen and (orientation:portrait){
-  body.game-active-mobile #landscape-lock-overlay{
+  body.game-active-mobile.requires-landscape-mobile #landscape-lock-overlay{
     display:flex;
   }
 }
@@ -763,8 +763,42 @@ footer{
 }
 
 /* ==========================================================================
-   OPTIMISATION AFFICHAGE JEU EN MODE PAYSAGE SUR MOBILE (IPHONE / ANDROID)
+   OPTIMISATION AFFICHAGE JEU SUR MOBILE (PORTRAIT LIBRE & PAYSAGE)
    ========================================================================== */
+/* Mode portrait lorsqu'un jeu N'IMPOSE PAS le paysage : mise en page fluide et centrée */
+@media screen and (max-width:932px) and (orientation:portrait){
+  body.game-active-mobile:not(.requires-landscape-mobile) main.wrap{
+    padding:14px 0 36px;
+  }
+
+  body.game-active-mobile:not(.requires-landscape-mobile) .back-row{
+    margin-bottom:10px;
+  }
+
+  body.game-active-mobile:not(.requires-landscape-mobile) .player-wrap{
+    margin-bottom:14px;
+  }
+
+  body.game-active-mobile:not(.requires-landscape-mobile) .player-box{
+    width:100%;
+    height:min(66dvh, calc(100vw * 1.35));
+    aspect-ratio:auto;
+    border-radius:var(--radius-lg);
+  }
+
+  body.game-active-mobile:not(.requires-landscape-mobile) .player-bar{
+    margin-top:10px;
+    padding:12px 14px;
+    gap:10px;
+  }
+
+  body.game-active-mobile:not(.requires-landscape-mobile) .about-box{
+    margin-bottom:24px;
+    padding:16px;
+  }
+}
+
+/* Mode paysage sur mobile : immersion plein cadre sans barres parasites */
 @media screen and (max-width:932px) and (orientation:landscape){
   body.game-active-mobile header,
   body.game-active-mobile footer,
@@ -825,9 +859,9 @@ footer{
   body.game-active-mobile .player-box{
     width:100%;
     height:100%;
-    max-width:calc(100dvh * (16 / 9));
-    max-height:100dvh;
-    aspect-ratio:16/9;
+    max-width:100%;
+    max-height:100%;
+    aspect-ratio:auto;
     border:0;
     border-radius:0;
     margin:auto;
@@ -1166,7 +1200,7 @@ footer{
 <body>
 
 <!-- ======================================================================
-     OVERLAY ROTATION PAYSAGE (MOBILE UNIQUEMENT LORSQU'UN JEU EST LANCÉ)
+     OVERLAY ROTATION PAYSAGE (UNIQUEMENT SI LE JEU L'EXIGE EN PORTRAIT)
      ====================================================================== -->
 <div id="landscape-lock-overlay" role="dialog" aria-modal="true" aria-labelledby="landscape-title">
   <svg class="rotate-phone-anim" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -1174,7 +1208,7 @@ footer{
     <line x1="12" y1="18" x2="12.01" y2="18"></line>
   </svg>
   <h2 class="landscape-title" id="landscape-title">Tournez votre appareil</h2>
-  <p class="landscape-desc">Pour jouer dans les meilleures conditions et centrer l'écran de jeu, passez votre téléphone en mode paysage.</p>
+  <p class="landscape-desc">Ce jeu nécessite le mode paysage sur mobile pour un affichage optimal.</p>
   <button type="button" class="btn" id="btn-cancel-landscape">← Retour au catalogue</button>
 </div>
 
@@ -1314,7 +1348,7 @@ footer{
 
 <script>
 /* ==========================================================================
-   LOGIQUE CATALOGUE BUILDORA GAME STORE + GESTION MOBILE / IPHONE / PAYSAGE
+   LOGIQUE CATALOGUE BUILDORA GAME STORE + GESTION MOBILE / PORTRAIT & PAYSAGE
    ========================================================================== */
 (function(){
   const _0x1 = "aHR0cHM6Ly9yYXcuZ2l0aHVidXNlcmNvbnRlbnQuY29tL2J1aWxkb3Jhc3R1ZGlvMjAyMy9idWlsZG9yYWdhbWVzdG9yZS9yZWZzL2hlYWRzL21haW4vZ2FtZXMuanNvbg==";
@@ -1339,16 +1373,19 @@ footer{
     return !!(el && (el.requestFullscreen || el.webkitRequestFullscreen || el.msRequestFullscreen));
   }
 
-  /* Activation / Désactivation du mode jeu mobile (force paysage uniquement en jeu) */
-  function setMobileGameState(active) {
+  /* Activation / Désactivation du mode jeu mobile selon requireLandscape du jeu */
+  function setMobileGameState(active, requireLandscape = false) {
     if (active && isMobileOrTablet()) {
       document.body.classList.add("game-active-mobile");
-      // Tentative de verrouillage paysage sur les navigateurs compatibles (Android Chrome)
-      if (screen.orientation && typeof screen.orientation.lock === "function") {
+      document.body.classList.toggle("requires-landscape-mobile", Boolean(requireLandscape));
+
+      if (requireLandscape && screen.orientation && typeof screen.orientation.lock === "function") {
         screen.orientation.lock("landscape").catch(() => {});
+      } else if (!requireLandscape && screen.orientation && typeof screen.orientation.unlock === "function") {
+        try { screen.orientation.unlock(); } catch (_) {}
       }
     } else {
-      document.body.classList.remove("game-active-mobile");
+      document.body.classList.remove("game-active-mobile", "requires-landscape-mobile");
       exitTheatreMode();
       if (screen.orientation && typeof screen.orientation.unlock === "function") {
         try { screen.orientation.unlock(); } catch (_) {}
@@ -1445,6 +1482,16 @@ footer{
     return z || f;
   }
 
+  function _b(v, f = false) {
+    if (typeof v === "boolean") return v;
+    if (typeof v === "string") {
+      const s = v.trim().toLowerCase();
+      if (s === "true" || s === "1" || s === "yes" || s === "oui") return true;
+      if (s === "false" || s === "0" || s === "no" || s === "non") return false;
+    }
+    return f;
+  }
+
   function _n(o, i) {
     if (!o || typeof o !== "object") return null;
     const t = _t(o.title || o.name);
@@ -1458,7 +1505,8 @@ footer{
       creator: _t(o.creator || o.author, "Créateur non précisé"),
       category: _t(o.category || o.genre, "Autre"),
       icon: _s(o.icon || o.gameIcon || o.logo),
-      cover: _s(o.cover || o.image || o.thumbnail)
+      cover: _s(o.cover || o.image || o.thumbnail),
+      requireLandscape: _b(o.requireLandscape ?? o.forceLandscape ?? o.landscapeOnly, false)
     };
   }
 
@@ -1605,8 +1653,8 @@ footer{
     _q("vue-jeu").classList.remove("hidden");
     _q("iframe-jeu").src = g.url;
 
-    // Active l'obligation paysage + centrage optimisé si sur mobile
-    setMobileGameState(true);
+    // Applique l'état mobile et l'obligation paysage uniquement si le jeu le demande
+    setMobileGameState(true, g.requireLandscape);
 
     const z = _q("infos-jeu-actif");
     z.replaceChildren();
@@ -1642,7 +1690,7 @@ footer{
   function _x() {
     if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
     if (document.webkitFullscreenElement) document.webkitExitFullscreen().catch(() => {});
-    setMobileGameState(false);
+    setMobileGameState(false, false);
 
     _a = null;
     _q("iframe-jeu").src = "about:blank";
@@ -2388,5 +2436,3 @@ footer{
 </script>
 </body>
 </html>
-
-```

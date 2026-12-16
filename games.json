@@ -11,7 +11,7 @@
       "icon": "https://i.ibb.co/20YW0kfN/icone-niveau.jpg",
       "cover": "https://i.ibb.co/20YW0kfN/icone-niveau.jpg",
       "featured": false,
-      "requireLandscape": True
+      "requireLandscape": false
     },
     {
       "id": "2",
